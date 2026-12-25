@@ -1,3 +1,5 @@
+/* -*- compile-command: "make -B"; -*- */
+
 #include <SDL.h>
 #include <assert.h>
 #include <math.h>
@@ -224,8 +226,21 @@ void render_cursor(SDL_Renderer* renderer, const Font* font)
     }
 }
 
-int main(int argc, char* argv[])
+int main(int argc, char** argv)
 {
+    (void)argc;
+    (void)argv;
+
+    editor_insert_text_before_cursor(&editor, "hdkfahkadhkadhf");
+    editor_insert_new_line(&editor);
+    editor_insert_text_before_cursor(&editor, "ieqrie");
+    editor_insert_new_line(&editor);
+    editor_insert_text_before_cursor(&editor, "scbjcj98273957sloppa");
+    editor_insert_new_line(&editor);
+    editor_insert_text_before_cursor(&editor, "oeqyonckns22");
+    editor_insert_new_line(&editor);
+    editor_insert_text_before_cursor(&editor, "odcaoico2 q983dhs 98211h");
+
     scc(SDL_Init(SDL_INIT_VIDEO));
 
     SDL_Window* window = scp(

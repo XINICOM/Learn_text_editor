@@ -7,4 +7,4 @@ te: $(FILES)
 	gcc $(CFLAGS) $(SDL_CFLAGS) -o te $(FILES) $(SDL_LIBS)
 
 clean:
-	rm ./te.exe
+	rm ./te
