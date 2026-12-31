@@ -1,10 +1,12 @@
 #include "./editor.h"
 #include <assert.h>
+#include <errno.h>
 #include <stdbool.h>
 #include <stddef.h>
+#include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
-#include "SDL_events.h"
+/* #include "SDL_events.h" */
 
 #define LINE_INIT_CAPACITY 1024
 #define EDITOR_INIT_CAPACITY 128
@@ -182,4 +184,25 @@ const char* editor_char_under_cursor(const Editor* editor)
         editor->cursor_col < editor->lines[editor->cursor_row].size)
         return &editor->lines[editor->cursor_row].chars[editor->cursor_col];
     return NULL;
+}
+
+void editor_save_to_file(const Editor* editor, const char* file_path)
+{
+    FILE* f = fopen(file_path, "w");
+    if (f == NULL)
+    {
+        fprintf(stdout,
+                "ERROR: could not open file %s: %s\n",
+                file_path,
+                strerror(errno));
+        exit(1);
+    }
+
+    for (size_t row = 0; row < editor->size; ++row)
+    {
+        fwrite(editor->lines[row].chars, 1, editor->lines[row].size, f);
+        fputc('\n', f);
+    }
+
+    fclose(f);
 }

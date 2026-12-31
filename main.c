@@ -231,16 +231,6 @@ int main(int argc, char** argv)
     (void)argc;
     (void)argv;
 
-    editor_insert_text_before_cursor(&editor, "hdkfahkadhkadhf");
-    editor_insert_new_line(&editor);
-    editor_insert_text_before_cursor(&editor, "ieqrie");
-    editor_insert_new_line(&editor);
-    editor_insert_text_before_cursor(&editor, "scbjcj98273957sloppa");
-    editor_insert_new_line(&editor);
-    editor_insert_text_before_cursor(&editor, "oeqyonckns22");
-    editor_insert_new_line(&editor);
-    editor_insert_text_before_cursor(&editor, "odcaoico2 q983dhs 98211h");
-
     scc(SDL_Init(SDL_INIT_VIDEO));
 
     SDL_Window* window = scp(
@@ -275,6 +265,13 @@ int main(int argc, char** argv)
                         }
                         break;
 
+                        case SDLK_F2:
+                        {
+                            editor_save_to_file(&editor, "output");
+                        }
+
+                        break;
+
                         case SDLK_RETURN:
                         {
                             editor_insert_new_line(&editor);
@@ -290,9 +287,7 @@ int main(int argc, char** argv)
                         case SDLK_UP:
                         {
                             if (editor.cursor_row > 0)
-                            {
                                 editor.cursor_row -= 1;
-                            }
                         }
                         break;
 
